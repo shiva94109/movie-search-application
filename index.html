@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Search App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+    
+            <div class="brand">
+                <span class="brand-icon">🎬</span>
+    
+                <div>
+                    <h1>MovieHub</h1>
+    
+                    <p>Discover your next favourite movie</p>
+                </div>
+            </div>
+    
+            <div class="header-favorite">
+                ❤️ <span id="headerFavoriteCount">0</span>
+            </div>
+    
+        </header>
+    
+    
+        <div class="search-section">
+    
+            <h2>Find your movie</h2>
+    
+            <p class="subtitle">
+                Search movies, explore details and save your favourites.
+            </p>
+    
+            <div class="search-box">
+    
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search for a movie..."
+                    autocomplete="off"
+                >
+    
+                <button
+                    id="searchButton"
+                    onclick="searchMovies()"
+                >
+                    🔍 Search
+                </button>
+    
+            </div>
+    
+    </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Enter movie name..."
+            >
+
+            <button id="searchButton" onclick="searchMovies()">
+                Search
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+
+        <h2 class="section-title">🔥 Popular Movies</h2>
+
+        <div id="popularContainer" class="movie-container"></div>
+
+        <h2 class="section-title">
+            ❤️ My Favorites
+            <span id="favoriteCount">(0)</span>
+        </h2>
+        
+        <button
+            id="clearFavoritesBtn"
+            onclick="clearAllFavorites()">
+            Clear All Favorites
+        </button>
+
+        <div id="favoritesContainer" class="movie-container"></div>
+
+
+        <h2 class="section-title search-title">🔍 Search Results</h2>
+        <div class="filters">
+
+            <select id="typeFilter" onchange="applyFilters()">
+                <option value="all">All Types</option>
+                <option value="movie">Movies</option>
+                <option value="series">Series</option>
+                <option value="episode">Episodes</option>
+            </select>
+        
+            <input
+                type="number"
+                id="yearFilter"
+                placeholder="Enter year"
+                oninput="applyFilters()"
+            >
+            <select id="sortFilter" onchange="applyFilters()">
+
+                <option value="default">Sort By</option>
+            
+                <option value="newest">Newest Year</option>
+            
+                <option value="oldest">Oldest Year</option>
+            
+                <option value="az">A → Z</option>
+            
+                <option value="za">Z → A</option>
+            
+            </select>
+        
+        </div>
+        <div id="movieContainer" class="movie-container"></div>
+        <button id="loadMoreBtn" onclick="loadMoreMovies()">
+            Load More
+        </button>
+
+        <!-- Movie Details Modal -->
+
+        <div id="movieModal" class="modal">
+
+            <div class="modal-content">
+
+                <button class="close-btn" onclick="closeModal()">
+                    ✕
+                </button>
+
+                <div id="modalBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<div id="movieContainer" class="movie-container"></div>
+
+
+<!-- Movie Details Modal -->
+
+<div id="movieModal" class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeModal()"
+        >
+            ✕
+        </button>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
